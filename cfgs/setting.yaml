@@ -1,0 +1,50 @@
+data:
+  input_type: pointcloud
+  path: /data/path/to/ShapeNet_train1024/
+  test_split: test
+  train_split: train
+  up_rate: 8
+  val_split: val
+generation:
+  generation_dir: test
+method: SPU-IMR
+model:
+  decoder_depth: 4
+  decoder_num_heads: 6
+  depth: 12
+  dim: 3
+  drop_path_rate: 0.1
+  encoder_dims: 384
+  gen_points: 1024
+  group_size: 16
+  mask_type: rand
+  mr1: 0.1
+  mr2: 0.2
+  mr3: 0.3
+  mr4: 0.4
+  mr5: 0.5
+  mr6: 0.6
+  mr7: 0.7
+  mr8: 0.8
+  mr9: 0.9
+  num_group: 256
+  num_heads: 6
+  trans_dim: 384
+test:
+  model_file: model_best.pt
+training:
+  backup_every: 100000
+  batch_size: 128
+  checkpoint_every: 500
+  epoch: 6000
+  learning_rate: 0.001
+  print_every: 100
+  validate_every: 1000
+  visualize_every: 2000
+transformer:
+  N: 6
+  d_ff: 1024
+  d_model: 384
+  dropout: 0.1
+  h: 8
+  up_rate: 8
